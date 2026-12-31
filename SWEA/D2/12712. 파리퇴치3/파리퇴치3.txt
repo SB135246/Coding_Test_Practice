@@ -1,0 +1,64 @@
+import java.util.Scanner;
+
+class Solution {
+    public static void main(String args[]) throws Exception {
+        Scanner sc = new Scanner(System.in);
+        int T = sc.nextInt();
+
+        for(int t=1; t<=T; t++) {
+            int N = sc.nextInt();
+            int M = sc.nextInt();
+            int[][] arr = new int[N][N];
+
+            for(int i=0; i<N; i++) {
+                for(int j=0; j<N; j++) {
+                    arr[i][j] = sc.nextInt();
+                }
+            }
+
+            int max = 0;
+
+            for(int i=0; i<N; i++) {
+                for(int j=0; j<N; j++) {
+
+                    int plus = arr[i][j];
+                    int cross = arr[i][j];
+
+                    for(int k=1; k<M; k++) {
+
+                        // 상하좌우
+                        if(i-k >= 0)
+                            plus += arr[i-k][j];
+
+                        if(i+k < N)
+                            plus += arr[i+k][j];
+
+                        if(j-k >= 0)
+                            plus += arr[i][j-k];
+
+                        if(j+k < N)
+                            plus += arr[i][j+k];
+
+                        // 대각선
+                        if(i-k >= 0 && j-k >= 0)
+                            cross += arr[i-k][j-k];
+
+                        if(i-k >= 0 && j+k < N)
+                            cross += arr[i-k][j+k];
+
+                        if(i+k < N && j-k >= 0)
+                            cross += arr[i+k][j-k];
+
+                        if(i+k < N && j+k < N)
+                            cross += arr[i+k][j+k];
+                    }
+
+                    max = Math.max(max, plus);
+                    max = Math.max(max, cross);
+                }
+            }
+
+            System.out.println("#" + t + " " + max);
+        }
+    }
+}
